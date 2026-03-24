@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sound Bounce</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a0a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        #game-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        #menu {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        #menu h1 {
+            font-size: 42px;
+            color: #c8d6e5;
+            font-weight: normal;
+            margin-bottom: 40px;
+            letter-spacing: 8px;
+        }
+
+        #start-btn {
+            padding: 14px 45px;
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+            background: #c8e6ff;
+            color: #0a0a2e;
+            border: 2px solid #0a0a2e;
+            cursor: pointer;
+            letter-spacing: 1px;
+            display: block;
+            width: 220px;
+            margin: 0 auto 15px;
+            transition: all 0.2s;
+        }
+
+        #start-btn:hover {
+            background: #a8d6ff;
+            transform: scale(1.02);
+        }
+
+        #pixi-container {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        #controls {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(20, 20, 50, 0.85);
+            padding: 10px 20px;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        .ctrl-btn {
+            padding: 8px 22px;
+            font-size: 13px;
+            font-family: 'Courier New', monospace;
+            background: transparent;
+            color: #8899aa;
+            border: 1px solid #334;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .ctrl-btn:hover {
+            color: #fff;
+            border-color: #4488ff;
+        }
+    </style>
+</head>
+<body>
+<div id="game-wrapper">
+    <div id="menu">
+        <h1>Sound Bounce</h1>
+        <button id="start-btn">New Session</button>
+    </div>
+    <div id="pixi-container"></div>
+    <div id="controls">
+        <button class="ctrl-btn" id="stop-btn">Stop</button>
+        <button class="ctrl-btn" id="clear-btn">Clear All</button>
+    </div>
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
